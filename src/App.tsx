@@ -1,35 +1,44 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { Layout, type VistaActiva } from "./components/Layout";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AdminCanchasPage } from "./pages/AdminCanchasPage";
+import { CanchasDisponibilidadPage } from "./pages/CanchasDisponibilidadPage";
+import { DashboardPage } from "./pages/DashboardPage";
+import { LoginPage } from "./pages/LoginPage";
+import { ReportesPage } from "./pages/ReportesPage";
+import { ReservasPage } from "./pages/ReservasPage";
 
-function App() {
-  const [count, setCount] = useState(0)
+function AppContent() {
+  const { user, loading } = useAuth();
+  const [vista, setVista] = useState<VistaActiva>("dashboard");
+
+  if (loading) {
+    return (
+      <div className="auth-screen">
+        <div className="card">Validando sesión...</div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <LoginPage />;
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <Layout vista={vista} onCambiarVista={setVista}>
+      {vista === "dashboard" && <DashboardPage onNavegar={setVista} />}
+      {vista === "disponibilidad" && <CanchasDisponibilidadPage />}
+      {vista === "reservas" && <ReservasPage />}
+      {vista === "admin-canchas" && user.rol === "admin" && <AdminCanchasPage />}
+      {vista === "reportes" && user.rol === "admin" && <ReportesPage />}
+    </Layout>
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
+  );
+}
