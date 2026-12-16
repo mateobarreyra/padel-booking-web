@@ -1,50 +1,53 @@
-# React + TypeScript + Vite
+# Padel Booking Web (`padel-booking-web`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interfaz web desarrollada en **React + TypeScript + Vite** para la gestión integral de reservas y turnos de canchas de pádel, conectada a la API RESTful **`padel-booking-api`** (Ruby on Rails 6.1 + PostgreSQL).
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack Tecnológico
 
-## Expanding the ESLint configuration
+* **Core:** React 18, TypeScript, Vite 5
+* **Estilos:** CSS modular puro (`src/styles/dashboard.css`) con variables CSS (`:root`) para personalización centralizada
+* **Comunicación HTTP:** `fetch` nativo encapsulado en `src/services/apiClient.ts` (JWT `Bearer`, cabecera `Idempotency-Key` y descarga de archivos `CSV`/`PDF`)
+* **Entorno / Orquestación local:** `Makefile` (levanta PostgreSQL en Docker, API Rails y servidor Vite en una sola terminal)
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+---
 
-- Configure the top-level `parserOptions` property like this:
+## Funcionalidades Principales
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+* **Autenticación y Roles (`AuthContext`):** Inicio de sesión, registro de jugadores, persistencia de token JWT y acceso diferenciado según rol (`jugador` / `admin`).
+* **Dashboard General:** Resumen de KPIs (canchas activas, turnos pendientes/confirmados y facturación mensual para `admin`), últimas reservas y monitoreo del estado de la API (`/health` con latencia de PostgreSQL en la barra superior).
+* **Canchas y Disponibilidad Horaria:** Selección de cancha, fecha y duración (`1` a `3` horas) sobre una grilla interactiva de bloques libres y ocupados, con creación de reservas idempotentes en un clic (`Idempotency-Key` vía `crypto.randomUUID()`).
+* **Gestión de Reservas con Paginación (`Pagy`):** Filtrado por estado (`pendiente`, `confirmado`, `cancelado`), paginación conectada a `meta` y transiciones según rol (`admin` confirma/cancela; `jugador` cancela sus turnos).
+* **Administración de Canchas (solo `admin`):** Alta, desactivación (baja lógica) y reactivación de canchas.
+* **Reportes Financieros Mensuales (solo `admin`):** Consulta de cierre por período (`anio`, `mes`) con desglose por cancha, discriminación de neto/IVA 21% y descarga directa en **CSV** y **PDF**.
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+---
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+## Estructura del Proyecto
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+```text
+padel-booking-web/
+├── .env                                  # Variable VITE_API_URL (http://localhost:3000)
+├── Makefile                              # Orquestación local: DB + API + Frontend
+├── package.json
+└── src/
+    ├── main.tsx                          # Punto de entrada e importación de estilos
+    ├── App.tsx                           # Navegación entre vistas y guarda de sesión
+    ├── styles/
+    │   └── dashboard.css                 # Variables :root, sidebar, topbar, cards, tablas y badges
+    ├── types/
+    │   └── api.ts                        # Contratos TypeScript de User, Cancha, Reserva, Pagy y Reporte
+    ├── services/
+    │   └── apiClient.ts                  # Cliente HTTP con JWT, Idempotency-Key y descargas Blob
+    ├── context/
+    │   └── AuthContext.tsx               # Estado global de sesión (login, register, logout)
+    ├── components/
+    │   └── Layout.tsx                    # Sidebar, topbar con estado /health y rol activo
+    └── pages/
+        ├── LoginPage.tsx                 # Login, registro y accesos demo semilla
+        ├── DashboardPage.tsx             # KPIs y últimas reservas
+        ├── CanchasDisponibilidadPage.tsx # Grilla horaria interactiva y creación de turnos
+        ├── ReservasPage.tsx              # Listado paginado Pagy, filtros y acciones
+        ├── AdminCanchasPage.tsx          # Gestión de canchas (admin)
+        └── ReportesPage.tsx              # Facturación mensual y exportación CSV/PDF (admin)
