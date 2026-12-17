@@ -4,7 +4,8 @@ Capturas de Pantalla del proyecto:
 
 <img width="1919" height="801" alt="1" src="https://github.com/user-attachments/assets/656242d4-84e7-46d5-83ad-f9144cc44b56" />
 
-<img width="1896" height="933" alt="2" src="https://github.com/user-attachments/assets/a947a11a-8e5b-4cc6-831c-da089d2d1d27" />
+<img width="1909" height="824" alt="22" src="https://github.com/user-attachments/assets/44612d3a-cbb9-4622-a439-9d8e772e882f" />
+
 
 <img width="1893" height="463" alt="3" src="https://github.com/user-attachments/assets/be3b79da-ab57-49aa-a611-68e710ec3c35" />
 
