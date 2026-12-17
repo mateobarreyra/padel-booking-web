@@ -30,6 +30,7 @@ Capturas de Pantalla del proyecto:
 
 
 
+
 Interfaz web desarrollada en **React + TypeScript + Vite** para la gestión integral de reservas y turnos de canchas de pádel, conectada a la API RESTful **`padel-booking-api`** (Ruby on Rails 6.1 + PostgreSQL).
 
 ---
