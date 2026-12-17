@@ -2,11 +2,14 @@
 
 Capturas de Pantalla del proyecto: 
 
-<img width="1895" height="948" alt="Captura de pantalla de 2026-12-17 14-14-51" src="https://github.com/user-attachments/assets/af46dcb3-65b3-430e-9792-b873165f3622" />
+<img width="1919" height="801" alt="1" src="https://github.com/user-attachments/assets/656242d4-84e7-46d5-83ad-f9144cc44b56" />
 
-<img width="1899" height="938" alt="Captura de pantalla de 2026-12-17 14-15-10" src="https://github.com/user-attachments/assets/0ea26d07-25ce-4e70-818d-6311c231406f" />
+<img width="1896" height="933" alt="2" src="https://github.com/user-attachments/assets/a947a11a-8e5b-4cc6-831c-da089d2d1d27" />
 
-<img width="1896" height="858" alt="Captura de pantalla de 2026-12-17 14-15-25" src="https://github.com/user-attachments/assets/4ad4545e-aef2-4451-82ce-08b836634838" />
+<img width="1893" height="463" alt="3" src="https://github.com/user-attachments/assets/be3b79da-ab57-49aa-a611-68e710ec3c35" />
+
+
+
 
 <img width="1906" height="928" alt="Captura de pantalla de 2026-12-17 14-15-48" src="https://github.com/user-attachments/assets/ef7f79bd-c446-4aae-9d47-879b93d4d468" />
 
