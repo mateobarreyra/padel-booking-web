@@ -2,6 +2,9 @@
 
 Capturas de Pantalla del proyecto: 
 
+<img width="1891" height="932" alt="Captura de pantalla de 2026-12-17 14-17-08" src="https://github.com/user-attachments/assets/2d86f2b0-cb20-4c13-8484-d926c6f660d8" />
+
+
 <img width="1919" height="801" alt="1" src="https://github.com/user-attachments/assets/656242d4-84e7-46d5-83ad-f9144cc44b56" />
 
 <img width="1909" height="824" alt="22" src="https://github.com/user-attachments/assets/44612d3a-cbb9-4622-a439-9d8e772e882f" />
