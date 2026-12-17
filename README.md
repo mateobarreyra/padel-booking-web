@@ -1,5 +1,28 @@
 # Padel Booking Web (`padel-booking-web`)
 
+Capturas de Pantalla del proyecto: 
+
+<img width="1895" height="948" alt="Captura de pantalla de 2026-12-17 14-14-51" src="https://github.com/user-attachments/assets/af46dcb3-65b3-430e-9792-b873165f3622" />
+
+<img width="1899" height="938" alt="Captura de pantalla de 2026-12-17 14-15-10" src="https://github.com/user-attachments/assets/0ea26d07-25ce-4e70-818d-6311c231406f" />
+
+<img width="1896" height="858" alt="Captura de pantalla de 2026-12-17 14-15-25" src="https://github.com/user-attachments/assets/4ad4545e-aef2-4451-82ce-08b836634838" />
+
+<img width="1906" height="928" alt="Captura de pantalla de 2026-12-17 14-15-48" src="https://github.com/user-attachments/assets/ef7f79bd-c446-4aae-9d47-879b93d4d468" />
+
+<img width="1919" height="883" alt="Captura de pantalla de 2026-12-17 14-16-10" src="https://github.com/user-attachments/assets/56c4e9e5-0bef-4e94-90c7-0b77b7a5f569" />
+
+<img width="1919" height="889" alt="Captura de pantalla de 2026-12-17 14-21-17" src="https://github.com/user-attachments/assets/23e0e916-27d2-4793-adfe-73ae445d23ee" />
+
+
+
+
+
+
+
+
+
+
 Interfaz web desarrollada en **React + TypeScript + Vite** para la gestión integral de reservas y turnos de canchas de pádel, conectada a la API RESTful **`padel-booking-api`** (Ruby on Rails 6.1 + PostgreSQL).
 
 ---
