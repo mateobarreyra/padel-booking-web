@@ -53,7 +53,28 @@ export function LoginPage() {
 
   return (
     <div className="auth-screen">
-      <div className="auth-card">
+      <aside className="auth-hero">
+        <img
+          src="/images/cancha-indoor-hero.jpg"
+          alt=""
+          width={1200}
+          height={900}
+          loading="eager"
+          decoding="async"
+        />
+        <div className="badge badge-success" style={{ alignSelf: "flex-start" }}>
+          Turnos online
+        </div>
+        <div>
+          <h1 className="auth-hero-title">Padel Club</h1>
+          <p className="auth-hero-text">
+            Reservá con precisión, jugá al máximo nivel.
+          </p>
+        </div>
+      </aside>
+
+      <div className="auth-panel">
+        <div className="auth-card">
         <div className="brand" style={{ borderBottom: "none", paddingBottom: "0.5rem" }}>
           <div className="brand-icon">PB</div>
           <div>
@@ -185,6 +206,7 @@ export function LoginPage() {
               Demo Admin
             </button>
           </div>
+        </div>
         </div>
       </div>
     </div>

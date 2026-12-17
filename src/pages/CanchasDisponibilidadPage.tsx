@@ -124,11 +124,26 @@ export function CanchasDisponibilidadPage() {
         </div>
 
         {canchaActual && (
-          <div style={{ marginTop: "0.9rem", display: "flex", gap: "0.5rem" }}>
-            <span className="badge badge-info">{canchaActual.superficie}</span>
-            <span className="badge badge-success">
-              {canchaActual.techada ? "Techada" : "Descubierta"}
-            </span>
+          <div className="court-banner">
+            <img
+              src={
+                canchaActual.techada
+                  ? "/images/cancha-indoor-hero.jpg"
+                  : "/images/cancha-exterior-noche.jpg"
+              }
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="court-banner-body">
+              <div className="court-banner-title">{canchaActual.nombre}</div>
+              <div className="court-banner-badges">
+                <span className="badge badge-info">{canchaActual.superficie}</span>
+                <span className="badge badge-success">
+                  {canchaActual.techada ? "Techada" : "Descubierta"}
+                </span>
+              </div>
+            </div>
           </div>
         )}
       </div>
